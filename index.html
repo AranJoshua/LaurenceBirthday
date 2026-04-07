@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Happy Birthday, Laurence!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --color-bg: #f0f4ee;
+  --color-surface: #e4edd9;
+  --color-deep: #2d4a2d;
+  --color-matcha: #4a7c4e;
+  --color-matcha-light: #7aab6e;
+  --color-matcha-pale: #b8d4a8;
+  --color-cream: #f7f3e8;
+  --color-gold: #c4a35a;
+  --color-text-primary: #1e3320;
+  --color-text-secondary: #4a6b4e;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* PARTICLES */
+.particles {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.5; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px 64px;
+  text-align: center;
+  overflow: hidden;
+}
+.hero-bg-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(74, 124, 78, 0.12);
+  animation: pulseRing 5s ease-in-out infinite;
+  top: 50%; left: 50%;
+}
+@keyframes pulseRing {
+  0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.5; }
+  50%       { transform: translate(-50%,-50%) scale(1.06); opacity: 0.15; }
+}
+
+/* BOWL */
+.matcha-bowl-wrap {
+  position: relative;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: bowlEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+}
+@keyframes bowlEntrance {
+  from { opacity: 0; transform: translateY(36px) scale(0.85); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.matcha-bowl-svg {
+  width: min(130px, 30vw);
+  height: min(130px, 30vw);
+  filter: drop-shadow(0 14px 36px rgba(74,124,78,0.28));
+}
+
+/* Steam */
+.steam {
+  animation: steamRise 2.8s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.steam:nth-child(2) { animation-delay: 0.6s; }
+.steam:nth-child(3) { animation-delay: 1.2s; }
+@keyframes steamRise {
+  0%   { opacity: 0; transform: translateY(0) scaleX(1); }
+  35%  { opacity: 0.65; }
+  100% { opacity: 0; transform: translateY(-30px) scaleX(1.6); }
+}
+
+/* Ripple */
+.ripple-group { animation: ripplePulse 3s ease-in-out infinite; }
+@keyframes ripplePulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
+/* Whisk */
+.whisk {
+  transform-origin: 70px 28px;
+  animation: whiskBack 0.45s ease-in-out infinite alternate;
+}
+@keyframes whiskBack {
+  from { transform: rotate(-20deg); }
+  to   { transform: rotate(20deg); }
+}
+
+/* HERO TEXT */
+.label-tag {
+  font-size: clamp(9px, 2.5vw, 11px);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-matcha);
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.65s;
+  margin-bottom: 8px;
+}
+.hero-hb {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 11vw, 88px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  color: var(--color-deep);
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards 0.75s;
+  margin-bottom: 4px;
+}
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 22vw, 170px);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: var(--color-matcha);
+  font-style: italic;
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards 0.85s;
+  margin-bottom: 22px;
+}
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 4vw, 20px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--color-text-secondary);
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards 1s;
+  line-height: 1.55;
+  max-width: min(300px, 88vw);
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  animation: fadeIn 1s ease forwards 2s;
+}
+.scroll-line {
+  width: 1px; height: 44px;
+  background: linear-gradient(to bottom, var(--color-matcha), transparent);
+  animation: scrollDrop 2s ease-in-out infinite;
+}
+@keyframes scrollDrop {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* SECTIONS */
+.section { position: relative; z-index: 1; padding: clamp(40px, 8vw, 64px) clamp(20px, 6vw, 24px); }
+.section-inner { max-width: 480px; margin: 0 auto; width: 100%; }
+
+/* DIVIDER */
+.matcha-divider {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 36px;
+}
+.matcha-divider::before,
+.matcha-divider::after { content: ''; flex: 1; height: 1px; }
+.matcha-divider::before { background: linear-gradient(to right, transparent, var(--color-matcha-pale)); }
+.matcha-divider::after  { background: linear-gradient(to left,  transparent, var(--color-matcha-pale)); }
+.divider-leaf { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* MESSAGE CARD */
+.message-card {
+  background: var(--color-cream);
+  border: 1px solid var(--color-matcha-pale);
+  border-radius: 4px;
+  padding: clamp(24px, 6vw, 32px) clamp(20px, 5vw, 26px);
+  position: relative;
+  overflow: hidden;
+}
+.message-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; width: 4px; height: 100%;
+  background: linear-gradient(to bottom, var(--color-matcha), var(--color-matcha-light));
+}
+.message-label {
+  font-size: clamp(9px, 2.5vw, 10px); font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--color-matcha); margin-bottom: 18px;
+}
+.message-text {
+  font-family: var(--font-display);
+  font-size: clamp(15px, 4vw, 17px); font-weight: 300; line-height: 1.85;
+  color: var(--color-text-primary);
+}
+.message-text em { font-style: italic; color: var(--color-matcha); }
+.message-sig {
+  margin-top: 26px; font-size: clamp(10px, 2.8vw, 11px); font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gold);
+}
+
+/* VETMED SECTION */
+.vetmed-section {
+  background: var(--color-deep); color: var(--color-cream);
+  padding: clamp(40px, 8vw, 64px) clamp(20px, 6vw, 24px);
+  position: relative; z-index: 1; overflow: hidden;
+}
+.vetmed-section::before {
+  content: ''; position: absolute;
+  top: -60px; right: -60px; width: 220px; height: 220px;
+  border-radius: 50%; background: rgba(74,124,78,0.1);
+}
+.vetmed-inner { max-width: 480px; margin: 0 auto; position: relative; z-index: 1; width: 100%; }
+.vetmed-heading {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 9vw, 56px); font-weight: 700; line-height: 1;
+  color: var(--color-matcha-pale); margin-bottom: 8px; letter-spacing: -0.02em;
+}
+.vetmed-sub {
+  font-family: var(--font-display); font-style: italic; font-size: clamp(13px, 3.5vw, 15px);
+  color: rgba(232,223,208,0.5); margin-bottom: 36px;
+}
+.paw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.paw-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(122,171,110,0.18);
+  border-radius: 4px; padding: clamp(16px, 4vw, 20px) clamp(14px, 3.5vw, 16px);
+}
+.paw-card.wide { grid-column: span 2; }
+.paw-card-icon { width: 34px; height: 34px; margin-bottom: 10px; }
+.paw-card-title {
+  font-size: clamp(9px, 2.5vw, 10px); font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--color-matcha-light); margin-bottom: 6px;
+}
+.paw-card-text {
+  font-family: var(--font-display); font-size: clamp(13px, 3.5vw, 14px);
+  font-weight: 300; line-height: 1.65; color: rgba(232,223,208,0.82);
+}
+
+/* RITUAL */
+.ritual-section { padding: clamp(40px, 8vw, 64px) clamp(20px, 6vw, 24px); position: relative; z-index: 1; }
+.ritual-inner { max-width: 480px; margin: 0 auto; width: 100%; }
+.ritual-heading {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 8vw, 48px); font-weight: 700;
+  line-height: 1.05; letter-spacing: -0.02em; color: var(--color-deep); margin-bottom: 4px;
+}
+.ritual-sub {
+  font-family: var(--font-display); font-style: italic;
+  font-size: clamp(12px, 3.5vw, 14px); color: var(--color-text-secondary); margin-bottom: 36px;
+}
+.steps { display: flex; flex-direction: column; }
+.step {
+  display: flex; gap: 16px; padding-bottom: 28px;
+  opacity: 0; transform: translateX(-18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.step.visible { opacity: 1; transform: translateX(0); }
+.step:last-child { padding-bottom: 0; }
+.step-line-wrap { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.step-dot {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--color-matcha-pale);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  min-width: 32px;
+}
+.step-connector {
+  width: 1px; flex: 1;
+  background: linear-gradient(to bottom, var(--color-matcha-pale), transparent);
+  margin-top: 4px; min-height: 20px;
+}
+.step-num { font-size: 10px; font-weight: 700; color: var(--color-deep); }
+.step-content { padding-top: 4px; flex: 1; min-width: 0; }
+.step-title { font-size: clamp(13px, 3.5vw, 14px); font-weight: 500; color: var(--color-deep); margin-bottom: 4px; }
+.step-desc {
+  font-family: var(--font-display); font-size: clamp(13px, 3.5vw, 14px);
+  font-weight: 300; font-style: italic; line-height: 1.65; color: var(--color-text-secondary);
+}
+
+/* WISH */
+.wish-section {
+  background: linear-gradient(155deg, var(--color-matcha) 0%, var(--color-deep) 100%);
+  padding: clamp(60px, 12vw, 80px) clamp(20px, 6vw, 24px); text-align: center;
+  position: relative; z-index: 1; overflow: hidden;
+}
+.wish-section::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: min(560px, 150vw); height: min(560px, 150vw); border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.wish-inner { max-width: 400px; margin: 0 auto; position: relative; z-index: 1; width: 100%; }
+.leaves-bg {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%; pointer-events: none; overflow: hidden;
+}
+.leaf-float {
+  position: absolute; opacity: 0.08;
+  animation: leafDrift linear infinite;
+}
+@keyframes leafDrift {
+  from { transform: translateY(110%) rotate(0deg); }
+  to   { transform: translateY(-20%) rotate(360deg); }
+}
+.wish-big {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 11vw, 72px); font-weight: 700;
+  line-height: 1; color: #fff; letter-spacing: -0.02em; margin-bottom: 24px;
+}
+.wish-big em { font-style: italic; color: var(--color-matcha-pale); }
+.wish-text {
+  font-family: var(--font-display); font-size: clamp(14px, 4vw, 16px);
+  font-weight: 300; font-style: italic; line-height: 1.8;
+  color: rgba(255,255,255,0.72); margin-bottom: 40px;
+}
+.wish-badge {
+  display: inline-block; padding: 10px 24px;
+  border: 1px solid rgba(255,255,255,0.28); border-radius: 2px;
+  font-size: clamp(9px, 2.5vw, 10px); font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(255,255,255,0.78);
+}
+
+footer {
+  position: relative; z-index: 1;
+  background: var(--color-deep); padding: 28px 24px; text-align: center;
+}
+.footer-text {
+  font-size: clamp(10px, 2.8vw, 11px); letter-spacing: 0.14em;
+  text-transform: uppercase; color: rgba(184,212,168,0.45);
+}
+
+/* UTILS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+.reveal {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.22s; }
+.reveal-delay-3 { transition-delay: 0.34s; }
+
+/* Mobile tweaks */
+@media (max-width: 400px) {
+  .paw-grid { grid-template-columns: 1fr; }
+  .paw-card.wide { grid-column: span 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-ring" style="width:380px;height:380px;"></div>
+  <div class="hero-bg-ring" style="width:580px;height:580px;animation-delay:1.5s;"></div>
+
+  <div class="matcha-bowl-wrap">
+    <svg class="matcha-bowl-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+      <path class="steam" d="M53 40 Q50 30 53 20 Q56 10 53 4" stroke="#4a7c4e" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path class="steam" d="M70 37 Q67 27 70 17 Q73 7 70 2" stroke="#4a7c4e" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path class="steam" d="M87 40 Q84 30 87 20 Q90 10 87 4" stroke="#4a7c4e" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="70" cy="120" rx="50" ry="8" fill="#3a5f3a" opacity="0.25"/>
+      <ellipse cx="70" cy="117" rx="48" ry="7" fill="#4a7c4e" opacity="0.45"/>
+      <path d="M26 76 Q24 112 70 119 Q116 112 114 76 Z" fill="#3a5f3a"/>
+      <path d="M29 76 Q27 109 70 117 Q113 109 111 76 Z" fill="#4a7c4e"/>
+      <ellipse cx="70" cy="76" rx="44" ry="11" fill="#5a8c5e"/>
+      <ellipse cx="70" cy="74" rx="39" ry="10" fill="#6aad6e"/>
+      <g class="ripple-group">
+        <ellipse cx="70" cy="74" rx="25" ry="6" fill="none" stroke="#7aab6e" stroke-width="1" opacity="0.55"/>
+        <ellipse cx="70" cy="74" rx="13" ry="3.2" fill="none" stroke="#8abb7e" stroke-width="1" opacity="0.45"/>
+        <ellipse cx="70" cy="74" rx="5" ry="1.2" fill="#9acb8e" opacity="0.65"/>
+      </g>
+      <g class="whisk">
+        <rect x="67.5" y="28" width="5" height="30" rx="2.5" fill="#c4a35a"/>
+        <line x1="70" y1="56" x2="58" y2="80" stroke="#2d4a2d" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="70" y1="56" x2="63" y2="82" stroke="#2d4a2d" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="70" y1="56" x2="68" y2="83" stroke="#2d4a2d" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="70" y1="56" x2="73" y2="83" stroke="#2d4a2d" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="70" y1="56" x2="77" y2="82" stroke="#2d4a2d" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="70" y1="56" x2="82" y2="80" stroke="#2d4a2d" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M61 66 Q70 64 79 66" stroke="#2d4a2d" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <path d="M59 72 Q70 70 81 72" stroke="#2d4a2d" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <p class="label-tag">it's your day!</p>
+  <p class="hero-hb">Happy Birthday</p>
+  <h1 class="hero-name">Laurence</h1>
+  <p class="hero-subtitle">go get a big bowl of matcha today. you so deserve it</p>
+
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MESSAGE -->
+<section class="section">
+  <div class="section-inner">
+    <div class="matcha-divider reveal">
+      <svg class="divider-leaf" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 2 Q16 2 18 10 Q16 18 10 18 Q4 18 2 10 Q4 2 10 2Z" fill="#b8d4a8"/>
+        <line x1="10" y1="2" x2="10" y2="18" stroke="#7aab6e" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="message-card reveal">
+      <p class="message-label">from da supa dupa awesome aran :pp</p>
+      <p class="message-text">
+        Laurence!! Da one and only :pp Happy birthday broskii. The super jolly fun industrious guy who's always got the grooves for whatever and whenever 😎<br><br>
+        How's our dandy vetmed man doing? You're out here studying the hardest stuff, losing sleep over animals who can't even say thank you, and somehow you still show up as the most <em>joyful and full-of-life</em> person around.<br><br>
+        I hope that your journey towards your dreams is filled with joy and success 🥳
+      </p>
+      <p class="message-sig">I'm cheering you on buddy</p>
+    </div>
+  </div>
+</section>
+
+<!-- VETMED -->
+<section class="vetmed-section">
+  <div class="vetmed-inner">
+    <div class="reveal">
+      <h2 class="vetmed-heading">Future<br>Doctor.</h2>
+      <p class="vetmed-sub">Pa-free checkup po sa future pets ko</p>
+    </div>
+
+    <div class="paw-grid">
+      <div class="paw-card reveal reveal-delay-1">
+        <svg class="paw-card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="8" r="5" fill="none" stroke="#7aab6e" stroke-width="2"/>
+          <path d="M15 8 Q22 8 22 16 Q22 26 14 26 Q8 26 8 20" fill="none" stroke="#7aab6e" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="8" cy="20" r="3" fill="#7aab6e"/>
+        </svg>
+        <p class="paw-card-title">Healing hands</p>
+        <p class="paw-card-text">Every animal you treat is going to be so lucky and they will have absolutely no clue.</p>
+      </div>
+
+      <div class="paw-card reveal reveal-delay-2">
+        <svg class="paw-card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="22" r="7" fill="#7aab6e" opacity="0.25"/>
+          <circle cx="18" cy="22" r="4.5" fill="#7aab6e"/>
+          <circle cx="11" cy="16" r="2.5" fill="#7aab6e"/>
+          <circle cx="25" cy="16" r="2.5" fill="#7aab6e"/>
+          <circle cx="14" cy="13" r="2" fill="#7aab6e"/>
+          <circle cx="22" cy="13" r="2" fill="#7aab6e"/>
+        </svg>
+        <p class="paw-card-title">Big heart</p>
+        <p class="paw-card-text">Animals can tell when someone actually cares. They'd love you before you even said a word.</p>
+      </div>
+
+      <div class="paw-card wide reveal reveal-delay-3">
+        <svg class="paw-card-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="24" height="26" rx="2" fill="none" stroke="#7aab6e" stroke-width="2"/>
+          <line x1="12" y1="14" x2="24" y2="14" stroke="#7aab6e" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="12" y1="19" x2="24" y2="19" stroke="#7aab6e" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="12" y1="24" x2="20" y2="24" stroke="#7aab6e" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="6" y1="6" x2="6" y2="32" stroke="#7aab6e" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="paw-card-title">The grind is real and you're doing it</p>
+        <p class="paw-card-text">Vet med is so hard and I think people underestimate it. The fact that you're doing it, and doing it well, and still showing up as a good person through all of it is a big deal worth cherishing, and I hope you know that.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL -->
+<section class="ritual-section">
+  <div class="ritual-inner">
+    <div class="reveal">
+      <h2 class="ritual-heading">Your birthday<br>matcha ritual.</h2>
+      <p class="ritual-sub">goodness gracious, may pa-ritwal?? wahahahha</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-line-wrap">
+          <div class="step-dot"><span class="step-num">01</span></div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <p class="step-title">Sift the matcha</p>
+          <p class="step-desc">Two grams, ceremonial grade. You studied your ass off this year, get the good stuff.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-line-wrap">
+          <div class="step-dot"><span class="step-num">02</span></div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <p class="step-title">Add warm water</p>
+          <p class="step-desc">Around 70 degrees, not boiling. Mainit na nga panahon, mainit na matcha pa gagawin bwahhaha.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-line-wrap">
+          <div class="step-dot"><span class="step-num">03</span></div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <p class="step-title">Whisk it</p>
+          <p class="step-desc">W motion, fast wrist, until it's frothy. Take your time with it today.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-line-wrap">
+          <div class="step-dot"><span class="step-num">04</span></div>
+        </div>
+        <div class="step-content">
+          <p class="step-title">Sit down and actually enjoy it</p>
+          <p class="step-desc">No textbooks. Just the matcha and a good birthday. That's it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WISH -->
+<section class="wish-section">
+  <div class="leaves-bg" id="leavesContainer"></div>
+  <div class="wish-inner">
+    <h2 class="wish-big reveal">Here's to <em>you,</em> Laurence.</h2>
+    <p class="wish-text reveal reveal-delay-1">
+      I hope this year is really good to you. You deserve a lot of good things and I'm so glad you exist.
+    </p>
+    <div class="wish-badge reveal reveal-delay-2">Happy Birthday, Laurence</div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-text">made with matcha and a whole lot of love, just for you</p>
+</footer>
+
+<script>
+// PARTICLES
+const particlesContainer = document.getElementById('particles');
+const colors = ['#4a7c4e','#7aab6e','#b8d4a8','#c4a35a','#2d4a2d'];
+for (let i = 0; i < 28; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 7 + 3;
+  p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*10}s;border-radius:${Math.random()>0.5?'50%':'2px'};`;
+  particlesContainer.appendChild(p);
+}
+
+// LEAVES
+const leavesContainer = document.getElementById('leavesContainer');
+for (let i = 0; i < 10; i++) {
+  const leaf = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  leaf.setAttribute('viewBox','0 0 20 20');
+  leaf.classList.add('leaf-float');
+  const s = Math.random()*55+25;
+  leaf.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:-10%;animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*8}s;`;
+  leaf.innerHTML = '<path d="M10 2 Q16 2 18 10 Q16 18 10 18 Q4 18 2 10 Q4 2 10 2Z" fill="#b8d4a8"/><line x1="10" y1="2" x2="10" y2="18" stroke="#7aab6e" stroke-width="1"/>';
+  leavesContainer.appendChild(leaf);
+}
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal, .step').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
